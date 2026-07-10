@@ -73,8 +73,6 @@ public class MemoController {
 
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable Long id, Model model, HttpServletResponse response) {
-    	
-		//　バリデーションエラー発生時に画面上に入力した値をそのまま表示する
         if (model.containsAttribute("memo")) {
         	model.addAttribute("priorities", Priority.values());
             return "memo-form";

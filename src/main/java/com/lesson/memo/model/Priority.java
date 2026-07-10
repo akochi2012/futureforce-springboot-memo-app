@@ -1,6 +1,4 @@
-/**
- * 
- */
+
 package com.lesson.memo.model;
 
 /**
@@ -20,5 +18,4 @@ public enum Priority {
     public String getLabel() {
         return label;
     }	
-	
 }

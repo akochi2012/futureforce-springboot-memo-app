@@ -32,7 +32,7 @@
 					    	<input type="radio" class="priority-radio" th:field="*{priority}" th:value="${priority}">
 					    	<span th:text="${priority.label}"></span>
 						</label>
-				   		 <div th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}" class="error-message"></div>
+				   		<div th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}" class="error-message"></div>
 					</div>
 				</div>
 
