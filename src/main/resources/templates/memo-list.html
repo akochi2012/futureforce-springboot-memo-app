@@ -17,6 +17,11 @@
                 <i class="ri-add-circle-line"></i> 新規メモ
             </a>
         </div>
+		
+		<form th:action="@{/memo}" method="get" class="search-form">
+		    <input type="text" name="keyword" class="search-input">
+		    <button type="submit" class="btn btn-primary">検索</button>
+		</form>
 
         <div class="notes-grid">
             <div class="note-card" th:each="memo : ${memos}">
@@ -38,10 +43,15 @@
             </div>
         </div>
 
-        <div th:if="${memos.isEmpty()}" class="empty-state">
-            <p>メモがありません</p>
-            <a th:href="@{/memo/new}" class="btn btn-primary">新しいメモを作成</a>
-        </div>
+		<div th:if="${memos.isEmpty()}" class="empty-state">
+			<p th:if="${searching}">
+				合致するメモが存在しません
+			</p>
+			<div th:unless="${searching}">
+				<p>メモがありません</p>
+				<a th:href="@{/memo/new}" class="btn btn-primary">新しいメモを作成</a>
+			</div>
+		</div>
     </div>
     <script th:src="@{/js/common.js}"></script>
 </body>
