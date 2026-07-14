@@ -45,6 +45,7 @@ public class MemoController {
 		
 		memos.sort(Comparator.comparing(Memo::getPriority));
 		model.addAttribute("searching", keyword != null && !keyword.isBlank());
+		model.addAttribute("keyword", keyword); 
 		model.addAttribute("memos", memos);
 		return "memo-list";
 	}

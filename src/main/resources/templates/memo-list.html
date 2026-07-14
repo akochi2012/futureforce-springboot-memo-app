@@ -19,7 +19,7 @@
         </div>
 		
 		<form th:action="@{/memo}" method="get" class="search-form">
-		    <input type="text" name="keyword" class="search-input">
+		    <input type="text" name="keyword" class="search-input" th:value="${keyword}">
 		    <button type="submit" class="btn btn-primary">検索</button>
 		</form>
 
