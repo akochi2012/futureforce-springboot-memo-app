@@ -1,7 +1,5 @@
 package com.lesson.memo.controller;
 
-import java.time.LocalDateTime;
-
 import jakarta.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,8 +58,6 @@ public class AdminController {
 			return "admin-signup";
 		}
 		
-		admin.setCreatedAt(LocalDateTime.now());
-		admin.setUpdatedAt(LocalDateTime.now());
 		admin.setPassword(passwordEncoder.encode(admin.getPassword()));
 		adminRepository.save(admin);
 		

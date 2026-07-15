@@ -1,6 +1,5 @@
 package com.lesson.memo.config;
 
-import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -54,16 +53,6 @@ public class SecurityConfig {
 						.logoutUrl("/admin/logout")
 						.logoutSuccessUrl("/admin/signin")
 						.permitAll());
-
-		// 2. H2コンソールに対するCSRF保護を無効化
-		http
-				.csrf(csrf -> csrf
-						.ignoringRequestMatchers(PathRequest.toH2Console())
-						.ignoringRequestMatchers("/h2-console/**"));
-
-		// 3. H2コンソールの iframe 表示を許可（同一オリジンのみ）
-		http	.headers(headers -> headers
-						.frameOptions(frame -> frame.sameOrigin()));
 
 		return http.build();
 	}
