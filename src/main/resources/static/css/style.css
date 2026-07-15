@@ -532,6 +532,18 @@ textarea {
   background:#198754; color:#fff;
 }
 
+/* 検索機能実装　レイアウト修正 */
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-input {
+  flex: 1;
+}
+
 /* ログアウトボタン */
 .logout-form button {
 	font-weight: 550;
