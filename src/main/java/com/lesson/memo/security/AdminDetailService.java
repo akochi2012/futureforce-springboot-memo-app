@@ -11,18 +11,15 @@ import com.lesson.memo.repository.AdminRepository;
 
 @Service
 public class AdminDetailService implements UserDetailsService {
-
-    private final AdminRepository adminRepository;
+	private final AdminRepository adminRepository;
 
     public AdminDetailService(AdminRepository adminRepository) {
         this.adminRepository = adminRepository;
     }
 
     @Override
-    public UserDetails loadUserByUsername(String email) 
-            throws UsernameNotFoundException {
-
-        Admin admin = adminRepository.findByEmail(email)
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+    	Admin admin = adminRepository.findByEmail(email)
                 .orElseThrow(() -> 
                     new UsernameNotFoundException("ユーザーが存在しません")
                 );

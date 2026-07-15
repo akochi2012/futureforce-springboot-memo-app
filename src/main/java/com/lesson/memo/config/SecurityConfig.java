@@ -24,6 +24,17 @@ public class SecurityConfig {
 	    public PasswordEncoder passwordEncoder() {
 	        return new BCryptPasswordEncoder();
 	    }
+	    
+		@Bean
+	    public DaoAuthenticationProvider authenticationProvider() {
+	        DaoAuthenticationProvider provider =
+	                new DaoAuthenticationProvider();
+
+	        provider.setUserDetailsService(adminDetailService);
+	        provider.setPasswordEncoder(passwordEncoder());
+
+	        return provider;
+	    }
 
     @Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -34,9 +45,9 @@ public class SecurityConfig {
 						.anyRequest().authenticated())
 
 				.formLogin(form -> form
-						.loginPage("/admin/signin") // ①ログイン画面URL
-						.loginProcessingUrl("/admin/login") // ②ログイン処理URL
-						.defaultSuccessUrl("/memo", true) // ③成功後の遷移先
+						.loginPage("/admin/signin") 
+						.loginProcessingUrl("/admin/login") 
+						.defaultSuccessUrl("/memo", true) 
 						.permitAll())
 						
 				.logout(logout -> logout
@@ -45,27 +56,15 @@ public class SecurityConfig {
 						.permitAll());
 
 		// 2. H2コンソールに対するCSRF保護を無効化
-		http.csrf(csrf -> csrf
-				.ignoringRequestMatchers(PathRequest.toH2Console())
-				.ignoringRequestMatchers("/h2-console/**"));
+		http
+				.csrf(csrf -> csrf
+						.ignoringRequestMatchers(PathRequest.toH2Console())
+						.ignoringRequestMatchers("/h2-console/**"));
 
 		// 3. H2コンソールの iframe 表示を許可（同一オリジンのみ）
-		http.headers(headers -> headers
-				.frameOptions(frame -> frame.sameOrigin()));
+		http	.headers(headers -> headers
+						.frameOptions(frame -> frame.sameOrigin()));
 
 		return http.build();
 	}
-
-	@Bean
-    public DaoAuthenticationProvider authenticationProvider() {
-
-        DaoAuthenticationProvider provider =
-                new DaoAuthenticationProvider();
-
-        provider.setUserDetailsService(adminDetailService);
-        provider.setPasswordEncoder(passwordEncoder());
-
-        return provider;
-    }
-    
 }

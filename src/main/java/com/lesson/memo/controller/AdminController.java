@@ -43,8 +43,10 @@ public class AdminController {
 
 	//	ユーザー登録処理
 	@PostMapping("/signup")
-	public String create(@ModelAttribute @Valid Admin admin,
-			BindingResult result) {
+	public String create(
+			@ModelAttribute @Valid Admin admin,
+			BindingResult result
+	) {
 	    // メールアドレス重複チェック
 	    if (adminRepository.existsByEmail(admin.getEmail())) {
 	        result.rejectValue(
@@ -62,7 +64,7 @@ public class AdminController {
 		admin.setUpdatedAt(LocalDateTime.now());
 		admin.setPassword(passwordEncoder.encode(admin.getPassword()));
 		adminRepository.save(admin);
-		System.out.println("保存完了");
+		
 		return "redirect:/admin/signin";
 	}
 }
