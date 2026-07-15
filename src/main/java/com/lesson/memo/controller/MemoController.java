@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.lesson.memo.model.Memo;
@@ -29,14 +30,26 @@ public class MemoController {
 
     @Autowired
     private MemoRepository memoRepository;
-
+  
+//    一覧表示と検索機能の実装
     @GetMapping
-    public String list(Model model) {
-        List<Memo> memos = memoRepository.findAll();
-        memos.sort(Comparator.comparing(Memo::getPriority));
-        model.addAttribute("memos", memos);
-        return "memo-list";
-    }
+	public String list(
+			@RequestParam(required = false) String keyword,
+			Model model) {
+		List<Memo> memos;
+		if (keyword == null || keyword.isBlank()) {
+			memos = memoRepository.findAll();
+		} else {
+			memos = memoRepository.findByTitleContainingOrContentContaining(keyword, keyword);
+		}
+		
+		memos.sort(Comparator.comparing(Memo::getPriority));
+		model.addAttribute("searching", keyword != null && !keyword.isBlank());
+		model.addAttribute("keyword", keyword); 
+		model.addAttribute("memos", memos);
+		return "memo-list";
+	}
+
 
     @GetMapping("/new")
     public String showForm(Model model) {
