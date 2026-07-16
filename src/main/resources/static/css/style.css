@@ -543,3 +543,8 @@ textarea {
 .search-input {
   flex: 1;
 }
+
+/* ログアウトボタン */
+.logout-form button {
+	font-weight: 550;
+}
